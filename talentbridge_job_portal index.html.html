@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TalentBridge — Marketing & Finance Job Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0B1F3A;
+    --navy2: #152B4E;
+    --navy3: #1E3A64;
+    --gold: #C8932A;
+    --gold2: #E8B84B;
+    --gold3: #F5D080;
+    --cream: #F8F5EF;
+    --white: #FFFFFF;
+    --text: #1A1A2E;
+    --muted: #6B7280;
+    --light: #EEF2F7;
+    --border: #E5E7EB;
+    --green: #0D6E4E;
+    --green2: #ECFDF5;
+    --red: #A32D2D;
+    --red2: #FEF2F2;
+    --blue: #1D4ED8;
+    --blue2: #EFF6FF;
+    --purple: #7C3AED;
+    --purple2: #F5F3FF;
+    --orange: #C2410C;
+    --orange2: #FFF7ED;
+    --radius: 10px;
+    --radius-lg: 14px;
+    --shadow: 0 2px 12px rgba(11,31,58,0.08);
+    --shadow-lg: 0 8px 32px rgba(11,31,58,0.14);
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); min-height: 100vh; font-size: 15px; line-height: 1.6; }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--navy);
+    position: sticky; top: 0; z-index: 100;
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: white; text-decoration: none; letter-spacing: -0.3px; }
+  .nav-logo span { color: var(--gold2); }
+  .nav-links { display: flex; gap: 4px; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; padding: 6px 14px; border-radius: 6px; font-size: 13px; font-weight: 400; transition: all .2s; }
+  .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.1); color: white; }
+  .nav-cta { background: var(--gold); color: white !important; padding: 7px 18px !important; border-radius: 8px !important; font-weight: 500 !important; }
+  .nav-cta:hover { background: var(--gold2) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    padding: 5rem 2rem 4rem;
+    position: relative; overflow: hidden;
+    text-align: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(200,147,42,0.15) 0%, transparent 70%);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -120px; bottom: -120px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(30,58,100,0.8) 0%, transparent 70%);
+    border: 1px solid rgba(200,147,42,0.1);
+  }
+  .hero-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(200,147,42,0.12); border: 1px solid rgba(200,147,42,0.35);
+    color: var(--gold2); font-size: 11px; font-weight: 500;
+    padding: 5px 14px; border-radius: 20px; margin-bottom: 1.5rem;
+    letter-spacing: 0.6px; text-transform: uppercase;
+  }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(32px, 5vw, 52px); color: white; font-weight: 700; line-height: 1.15; margin-bottom: 1rem; }
+  .hero h1 span { color: var(--gold2); }
+  .hero p { color: rgba(255,255,255,0.65); font-size: 16px; max-width: 480px; margin: 0 auto 2.5rem; }
+  .search-box {
+    background: white; border-radius: var(--radius-lg); padding: 8px;
+    display: flex; gap: 8px; align-items: center;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+    max-width: 620px; margin: 0 auto 2rem;
+  }
+  .search-box input, .search-box select {
+    border: none; outline: none; font-family: 'DM Sans', sans-serif;
+    font-size: 14px; color: var(--text); background: transparent; padding: 8px 12px;
+  }
+  .search-box input { flex: 1; }
+  .search-box select { border-left: 1px solid var(--border); color: var(--muted); cursor: pointer; }
+  .search-box button {
+    background: var(--gold); color: white; border: none;
+    padding: 10px 24px; border-radius: 8px; font-size: 14px; font-weight: 500;
+    cursor: pointer; font-family: 'DM Sans', sans-serif; white-space: nowrap;
+    transition: background .2s;
+  }
+  .search-box button:hover { background: var(--gold2); }
+  .hero-stats { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; }
+  .hero-stat strong { display: block; font-family: 'Playfair Display', serif; font-size: 28px; color: white; }
+  .hero-stat span { font-size: 12px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* ── FILTER BAR ── */
+  .filter-bar { background: white; border-bottom: 1px solid var(--border); padding: 1rem 2rem; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .filter-btn { background: var(--light); border: 1px solid var(--border); color: var(--text); padding: 6px 16px; border-radius: 20px; font-size: 13px; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all .15s; font-weight: 400; }
+  .filter-btn:hover { background: var(--border); }
+  .filter-btn.active { background: var(--navy); color: white; border-color: var(--navy); font-weight: 500; }
+  .filter-label { font-size: 12px; color: var(--muted); font-weight: 500; margin-right: 4px; }
+
+  /* ── MAIN LAYOUT ── */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+  .main { display: grid; grid-template-columns: 1fr 320px; gap: 1.5rem; padding: 2rem 0; max-width: 1200px; margin: 0 auto; padding: 2rem 2rem; }
+  @media (max-width: 900px) { .main { grid-template-columns: 1fr; } }
+
+  /* ── SECTION HEADER ── */
+  .section-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+  .section-hdr h2 { font-size: 16px; font-weight: 500; color: var(--text); }
+  .count-badge { background: var(--navy); color: white; font-size: 11px; padding: 3px 10px; border-radius: 12px; }
+
+  /* ── JOB CARDS ── */
+  .jobs-list { display: flex; flex-direction: column; gap: 1rem; }
+  .job-card {
+    background: white; border-radius: var(--radius-lg); border: 1px solid var(--border);
+    padding: 1.25rem 1.4rem; cursor: pointer; transition: all .2s;
+    position: relative; overflow: hidden;
+  }
+  .job-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: transparent; transition: background .2s; border-radius: 4px 0 0 4px; }
+  .job-card:hover { border-color: rgba(200,147,42,0.5); box-shadow: var(--shadow); transform: translateY(-1px); }
+  .job-card:hover::before { background: var(--gold); }
+  .job-card.featured { border-color: var(--gold); background: linear-gradient(135deg, #FFFBF0 0%, white 100%); }
+  .job-card.featured::before { background: var(--gold); }
+  .featured-badge { position: absolute; top: 14px; right: 14px; background: var(--gold); color: white; font-size: 10px; font-weight: 500; padding: 3px 8px; border-radius: 8px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .card-top { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 0.75rem; }
+  .company-logo { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0; font-family: 'Playfair Display', serif; }
+  .logo-m { background: #E8F0FE; color: #1D4ED8; }
+  .logo-f { background: #FEF3C7; color: #92400E; }
+  .logo-t { background: #F3E8FF; color: #7C3AED; }
+  .card-title h3 { font-size: 15px; font-weight: 500; color: var(--text); font-family: 'Playfair Display', serif; margin-bottom: 2px; }
+  .card-company { font-size: 12px; color: var(--muted); }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 0.75rem; }
+  .tag { font-size: 11px; padding: 3px 9px; border-radius: 10px; font-weight: 400; }
+  .tag-loc { background: #F3F4F6; color: #4B5563; }
+  .tag-dept { background: var(--blue2); color: var(--blue); }
+  .tag-dept.finance { background: var(--orange2); color: var(--orange); }
+  .tag-sal { background: var(--green2); color: var(--green); font-weight: 500; }
+  .tag-exp { background: var(--purple2); color: var(--purple); }
+  .tag-remote { background: #F0FDF4; color: #166534; }
+  .card-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 0.75rem; }
+  .skills-row { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 0.75rem; }
+  .skill-pill { background: var(--light); color: var(--text); font-size: 11px; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+  .card-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 0.75rem; border-top: 1px solid #F3F4F6; }
+  .card-meta-right { display: flex; gap: 8px; align-items: center; }
+  .posted-time { font-size: 11px; color: var(--muted); }
+  .btn-apply { background: var(--navy); color: white; border: none; padding: 7px 16px; border-radius: 8px; font-size: 12px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all .2s; }
+  .btn-apply:hover { background: var(--navy2); }
+  .btn-save { background: transparent; border: 1px solid var(--border); color: var(--muted); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; transition: all .2s; }
+  .btn-save:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── SIDEBAR ── */
+  .sidebar { display: flex; flex-direction: column; gap: 1rem; }
+  .s-card { background: white; border-radius: var(--radius-lg); border: 1px solid var(--border); padding: 1.25rem; }
+  .s-title { font-size: 11px; font-weight: 500; color: var(--navy); text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 1rem; display: flex; align-items: center; gap: 6px; }
+  .s-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* Compensation bars */
+  .comp-bar { margin-bottom: 10px; }
+  .comp-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+  .comp-name { color: var(--text); }
+  .comp-pct { color: var(--muted); font-weight: 500; }
+  .bar-track { height: 6px; background: var(--light); border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; }
+
+  /* Policy rows */
+  .policy-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #F3F4F6; font-size: 13px; }
+  .policy-row:last-child { border-bottom: none; }
+  .policy-key { color: var(--muted); }
+  .policy-val { font-weight: 500; color: var(--text); }
+
+  /* Process steps */
+  .step-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+  .step-row:last-child { margin-bottom: 0; }
+  .step-num { width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: white; font-size: 11px; font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .step-info h4 { font-size: 13px; font-weight: 500; color: var(--text); }
+  .step-info p { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+  /* Benefits badges */
+  .benefits-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+  .benefit-badge { font-size: 11px; padding: 4px 10px; border-radius: 8px; background: var(--light); color: var(--navy); border: 1px solid var(--border); display: flex; align-items: center; gap: 4px; }
+
+  /* ── COMPANY SECTION ── */
+  .companies-section { background: var(--navy); padding: 4rem 2rem; text-align: center; }
+  .companies-section h2 { font-family: 'Playfair Display', serif; font-size: 28px; color: white; margin-bottom: 0.5rem; }
+  .companies-section p { color: rgba(255,255,255,0.55); font-size: 14px; margin-bottom: 2.5rem; }
+  .company-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; max-width: 800px; margin: 0 auto; }
+  .company-pill { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.8); padding: 10px 20px; border-radius: 10px; font-size: 13px; font-weight: 400; transition: all .2s; cursor: pointer; }
+  .company-pill:hover { background: rgba(200,147,42,0.15); border-color: rgba(200,147,42,0.4); color: var(--gold2); }
+
+  /* ── PROFILES SECTION ── */
+  .profiles-section { padding: 4rem 2rem; background: var(--cream); }
+  .profiles-section h2 { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--navy); text-align: center; margin-bottom: 0.5rem; }
+  .profiles-section .sub { text-align: center; color: var(--muted); font-size: 14px; margin-bottom: 2.5rem; }
+  .profiles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; max-width: 1100px; margin: 0 auto; }
+  .profile-card { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem; text-align: center; transition: all .2s; cursor: pointer; }
+  .profile-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); border-color: var(--gold); }
+  .profile-avatar { width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 0.75rem; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; }
+  .av-1 { background: #E8F0FE; color: #1D4ED8; }
+  .av-2 { background: #FEF3C7; color: #92400E; }
+  .av-3 { background: #F3E8FF; color: #7C3AED; }
+  .av-4 { background: #ECFDF5; color: #166534; }
+  .av-5 { background: #FFF1F2; color: #9F1239; }
+  .profile-card h3 { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+  .profile-card .role { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .profile-card .dept-tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 8px; }
+  .profile-card .exp-text { font-size: 11px; color: var(--muted); margin-top: 8px; }
+  .match-score { margin-top: 10px; }
+  .match-score .score-bar { height: 4px; background: var(--light); border-radius: 2px; overflow: hidden; }
+  .match-score .score-fill { height: 100%; background: var(--gold); border-radius: 2px; }
+  .match-score .score-label { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; margin-top: 3px; }
+
+  /* ── CTA ── */
+  .cta-section { background: linear-gradient(135deg, var(--navy2) 0%, var(--navy3) 100%); padding: 5rem 2rem; text-align: center; position: relative; overflow: hidden; }
+  .cta-section::before { content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(200,147,42,0.08) 0%, transparent 70%); }
+  .cta-section h2 { font-family: 'Playfair Display', serif; font-size: 36px; color: white; position: relative; margin-bottom: 0.75rem; }
+  .cta-section p { color: rgba(255,255,255,0.6); font-size: 15px; position: relative; margin-bottom: 2rem; }
+  .cta-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; position: relative; }
+  .btn-primary { background: var(--gold); color: white; border: none; padding: 12px 30px; border-radius: 10px; font-size: 15px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all .2s; }
+  .btn-primary:hover { background: var(--gold2); transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: white; border: 1px solid rgba(255,255,255,0.3); padding: 12px 30px; border-radius: 10px; font-size: 15px; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all .2s; }
+  .btn-outline:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.5); }
+
+  /* ── MODAL ── */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(11,31,58,0.6); z-index: 1000; align-items: center; justify-content: center; padding: 1rem; backdrop-filter: blur(4px); }
+  .modal-overlay.open { display: flex; }
+  .modal { background: white; border-radius: var(--radius-lg); width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 80px rgba(0,0,0,0.3); animation: slideIn .25s ease; }
+  @keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .modal-header { background: var(--navy); padding: 1.5rem; border-radius: var(--radius-lg) var(--radius-lg) 0 0; display: flex; justify-content: space-between; align-items: flex-start; }
+  .modal-header h2 { font-family: 'Playfair Display', serif; font-size: 18px; color: white; margin-bottom: 2px; }
+  .modal-header p { color: rgba(255,255,255,0.6); font-size: 13px; }
+  .modal-close { background: transparent; border: none; color: rgba(255,255,255,0.6); font-size: 20px; cursor: pointer; line-height: 1; padding: 2px; }
+  .modal-close:hover { color: white; }
+  .modal-body { padding: 1.5rem; }
+  .modal-section { margin-bottom: 1.25rem; }
+  .modal-section h3 { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.6px; color: var(--navy); margin-bottom: 0.6rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border); }
+  .modal-section p { font-size: 13px; color: var(--text); line-height: 1.7; }
+  .modal-section ul { list-style: none; padding: 0; }
+  .modal-section ul li { font-size: 13px; color: var(--text); padding: 4px 0 4px 16px; position: relative; }
+  .modal-section ul li::before { content: '›'; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+  .modal-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .modal-tag { font-size: 12px; padding: 4px 10px; border-radius: 8px; background: var(--light); border: 1px solid var(--border); color: var(--text); }
+  .comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .comp-item { background: var(--light); border-radius: 8px; padding: 10px; }
+  .comp-item .ci-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  .comp-item .ci-val { font-size: 14px; font-weight: 500; color: var(--text); margin-top: 2px; }
+  .apply-form { display: flex; flex-direction: column; gap: 10px; }
+  .apply-form input { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 13px; font-family: 'DM Sans', sans-serif; outline: none; transition: border .15s; }
+  .apply-form input:focus { border-color: var(--gold); }
+  .apply-form button { background: var(--navy); color: white; border: none; padding: 12px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; margin-top: 4px; transition: background .2s; }
+  .apply-form button:hover { background: var(--navy2); }
+  .success-msg { display: none; text-align: center; padding: 1rem; }
+  .success-msg .checkmark { font-size: 40px; margin-bottom: 0.5rem; }
+  .success-msg h3 { color: var(--green); font-size: 16px; margin-bottom: 0.25rem; }
+  .success-msg p { color: var(--muted); font-size: 13px; }
+
+  /* ── FOOTER ── */
+  footer { background: #07132A; padding: 2rem; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 18px; color: white; }
+  .footer-logo span { color: var(--gold2); }
+  .footer-info { color: rgba(255,255,255,0.4); font-size: 12px; text-align: center; }
+  .footer-info strong { color: rgba(255,255,255,0.6); display: block; margin-bottom: 3px; }
+  .footer-links { display: flex; gap: 16px; }
+  .footer-links a { color: rgba(255,255,255,0.45); font-size: 12px; text-decoration: none; }
+  .footer-links a:hover { color: var(--gold2); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-up { animation: fadeUp .5s ease forwards; opacity: 0; }
+  .delay-1 { animation-delay: .1s; }
+  .delay-2 { animation-delay: .2s; }
+  .delay-3 { animation-delay: .3s; }
+  .delay-4 { animation-delay: .4s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    .hero { padding: 3rem 1rem 2.5rem; }
+    .hero-stats { gap: 1.5rem; }
+    .filter-bar { padding: 0.75rem 1rem; }
+    .main { padding: 1rem; }
+    .companies-section, .profiles-section, .cta-section { padding: 3rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Talent<span>Bridge</span></a>
+  <div class="nav-links">
+    <a href="#jobs" class="active">Jobs</a>
+    <a href="#profiles">Profiles</a>
+    <a href="#companies">Companies</a>
+    <a href="#" onclick="openModal(null,'policy')">HR Policy</a>
+    <a href="#" class="nav-cta" onclick="openModal(null,'post')">Post a Job</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge fade-up">MBA 2025–27 · ICT FA-3 · Recruitment Portal</div>
+    <h1 class="fade-up delay-1">Careers in <span>Marketing</span><br>& <span>Finance</span> — Reimagined</h1>
+    <p class="fade-up delay-2">A curated job portal connecting top MBA talent with leading firms. Designed for Recruitment & Selection excellence.</p>
+    <div class="search-box fade-up delay-3">
+      <input type="text" id="heroSearch" placeholder="Search role, skill, or company…" oninput="filterJobs()"/>
+      <select id="heroDept" onchange="filterJobs()">
+        <option value="all">All Departments</option>
+        <option value="marketing">Marketing</option>
+        <option value="finance">Finance</option>
+      </select>
+      <button onclick="filterJobs()">Find Jobs</button>
+    </div>
+    <div class="hero-stats fade-up delay-4">
+      <div class="hero-stat"><strong>34</strong><span>Open Roles</span></div>
+      <div class="hero-stat"><strong>12</strong><span>Companies</span></div>
+      <div class="hero-stat"><strong>5</strong><span>Sample Profiles</span></div>
+      <div class="hero-stat"><strong>100%</strong><span>Verified JDs</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar" id="jobs">
+  <span class="filter-label">Filter:</span>
+  <button class="filter-btn active" onclick="setFilter(this,'all')">All Roles</button>
+  <button class="filter-btn" onclick="setFilter(this,'marketing')">Marketing</button>
+  <button class="filter-btn" onclick="setFilter(this,'finance')">Finance</button>
+  <button class="filter-btn" onclick="setFilter(this,'senior')">Senior Level</button>
+  <button class="filter-btn" onclick="setFilter(this,'entry')">Entry Level</button>
+  <button class="filter-btn" onclick="setFilter(this,'remote')">Remote</button>
+  <button class="filter-btn" onclick="setFilter(this,'fulltime')">Full-time</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+  <!-- JOBS COLUMN -->
+  <div>
+    <div class="section-hdr">
+      <h2 id="listLabel">All Open Positions</h2>
+      <span class="count-badge" id="countBadge">5 Jobs</span>
+    </div>
+    <div class="jobs-list" id="jobsList"></div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="s-card">
+      <div class="s-title">Compensation Policy</div>
+      <div class="comp-bar">
+        <div class="comp-label"><span class="comp-name">Base Salary</span><span class="comp-pct">55%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:55%;background:var(--navy);"></div></div>
+      </div>
+      <div class="comp-bar">
+        <div class="comp-label"><span class="comp-name">Performance Bonus</span><span class="comp-pct">20%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--gold);"></div></div>
+      </div>
+      <div class="comp-bar">
+        <div class="comp-label"><span class="comp-name">Benefits & Insurance</span><span class="comp-pct">15%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:15%;background:var(--green);"></div></div>
+      </div>
+      <div class="comp-bar">
+        <div class="comp-label"><span class="comp-name">ESOPs / LTI</span><span class="comp-pct">10%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:10%;background:var(--purple);"></div></div>
+      </div>
+      <div style="margin-top:1rem;">
+        <div class="policy-row"><span class="policy-key">Review Cycle</span><span class="policy-val">Annual + Mid-year</span></div>
+        <div class="policy-row"><span class="policy-key">Increment Range</span><span class="policy-val">8% – 18%</span></div>
+        <div class="policy-row"><span class="policy-key">Probation Period</span><span class="policy-val">3 Months</span></div>
+        <div class="policy-row"><span class="policy-key">Notice Period</span><span class="policy-val">30 – 60 Days</span></div>
+        <div class="policy-row"><span class="policy-key">Working Hours</span><span class="policy-val">9 AM – 6 PM</span></div>
+      </div>
+    </div>
+
+    <div class="s-card">
+      <div class="s-title">Recruitment Process</div>
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-info"><h4>Resume Screening</h4><p>ATS + HR shortlisting</p></div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-info"><h4>HR Interview</h4><p>Culture & competency fit</p></div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="step-info"><h4>Technical / Case Round</h4><p>Domain knowledge test</p></div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">4</div>
+        <div class="step-info"><h4>Panel Interview</h4><p>Senior leadership round</p></div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">5</div>
+        <div class="step-info"><h4>Offer & BGV</h4><p>Background verification + LOI</p></div>
+      </div>
+    </div>
+
+    <div class="s-card">
+      <div class="s-title">Benefits Package</div>
+      <div class="benefits-grid">
+        <span class="benefit-badge">&#10003; Health Insurance</span>
+        <span class="benefit-badge">&#10003; PF + Gratuity</span>
+        <span class="benefit-badge">&#10003; 25 Days PTO</span>
+        <span class="benefit-badge">&#10003; Flexible Hours</span>
+        <span class="benefit-badge">&#10003; WFH 2x / Week</span>
+        <span class="benefit-badge">&#10003; L&D Budget</span>
+        <span class="benefit-badge">&#10003; Meal Vouchers</span>
+        <span class="benefit-badge">&#10003; Maternity Leave</span>
+        <span class="benefit-badge">&#10003; Paternity Leave</span>
+        <span class="benefit-badge">&#10003; ESOPs (Sr.)</span>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- COMPANIES SECTION -->
+<section class="companies-section" id="companies">
+  <h2>Hiring Partners</h2>
+  <p>Top firms recruiting through TalentBridge for Marketing & Finance roles</p>
+  <div class="company-grid">
+    <div class="company-pill">Apex Consumer Goods</div>
+    <div class="company-pill">Horizon FinCorp</div>
+    <div class="company-pill">GrowthPeak Digital</div>
+    <div class="company-pill">BlueSky Asset Mgmt</div>
+    <div class="company-pill">TechNova Solutions</div>
+    <div class="company-pill">Sterling Investments</div>
+    <div class="company-pill">MediaEdge India</div>
+    <div class="company-pill">PrimeCap Finance</div>
+    <div class="company-pill">NovaBrand Consulting</div>
+    <div class="company-pill">Credence Analytics</div>
+    <div class="company-pill">Vista Equity Partners</div>
+    <div class="company-pill">Brandcraft Agency</div>
+  </div>
+</section>
+
+<!-- PROFILES SECTION -->
+<section class="profiles-section" id="profiles">
+  <h2>Sample Candidate Profiles</h2>
+  <p class="sub">5 evaluated profiles for Recruitment & Selection — FA-3 Rubric (CO5 & CO6)</p>
+  <div class="profiles-grid" id="profilesGrid"></div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+  <h2>Ready to Find Your Perfect Match?</h2>
+  <p>Whether you're hiring or job-seeking, TalentBridge connects the right talent with the right opportunity.</p>
+  <div class="cta-buttons">
+    <button class="btn-primary" onclick="document.getElementById('heroSearch').focus();document.getElementById('jobs').scrollIntoView({behavior:'smooth'})">Browse All Jobs</button>
+    <button class="btn-outline" onclick="openModal(null,'post')">Post a Vacancy</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Talent<span>Bridge</span></div>
+    <div class="footer-info">
+      <strong>FA-3 ICT Job Portal · HRM GC 11-203 · MBA Batch 2025–27 · Semester II</strong>
+      Faculty: Ms. Girija Shirurkar &amp; Dr. Anuradha Phadnis · Jan 2026 – Apr/May 2026
+    </div>
+    <div class="footer-links">
+      <a href="#jobs">Jobs</a>
+      <a href="#profiles">Profiles</a>
+      <a href="#companies">Companies</a>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+const jobs = [
+  {
+    id:1, dept:'marketing', type:'fulltime', level:'senior', remote:false, featured:true,
+    title:'Senior Brand Manager',
+    company:'Apex Consumer Goods',
+    initials:'AC', logoClass:'logo-m',
+    location:'Mumbai, MH', salary:'₹18–24 LPA', exp:'5–8 yrs',
+    posted:'2 days ago',
+    skills:['Brand Strategy','P&L Management','ATL/BTL','FMCG','Consumer Insights'],
+    desc:'Lead brand portfolio for premium consumer goods. Drive integrated campaigns across digital and traditional media with full P&L ownership.',
+    jd:['Develop annual brand plans and budgets worth ₹200 Cr+','Own brand P&L and ensure topline/bottomline targets','Manage agency relationships (creative, media, PR)','Lead NPD launches from ideation to commercialization','Analyse consumer research and competitive landscape'],
+    qualification:'MBA Marketing + 5+ yrs FMCG brand management experience',
+    ctc:'₹18–24 LPA', bonus:'Up to 20% of fixed CTC', insurance:'Self + Family (₹10L floater)', pto:'28 days/year',
+    score:[5,4,5,4,5]
+  },
+  {
+    id:2, dept:'marketing', type:'fulltime', level:'entry', remote:true, featured:false,
+    title:'Digital Marketing Executive',
+    company:'GrowthPeak Digital',
+    initials:'GP', logoClass:'logo-m',
+    location:'Remote / Pune, MH', salary:'₹6–9 LPA', exp:'0–2 yrs',
+    posted:'1 day ago',
+    skills:['SEO/SEM','Meta Ads','Google Analytics','Content Marketing','HubSpot'],
+    desc:'Execute performance marketing campaigns and manage social media presence for a portfolio of B2B and B2C clients across industries.',
+    jd:['Manage paid campaigns on Meta, Google, and LinkedIn','Monitor and improve SEO rankings and organic traffic','Create monthly performance reports and dashboards','Collaborate with design team on creatives','Support content calendar and email marketing'],
+    qualification:'MBA Marketing / BMS + Google & Meta certifications preferred',
+    ctc:'₹6–9 LPA', bonus:'10% of fixed on performance', insurance:'Self (₹5L cover)', pto:'21 days/year',
+    score:[3,4,3,5,4]
+  },
+  {
+    id:3, dept:'finance', type:'fulltime', level:'senior', remote:false, featured:true,
+    title:'Finance Manager – FP&A',
+    company:'Horizon FinCorp',
+    initials:'HF', logoClass:'logo-f',
+    location:'Bengaluru, KA', salary:'₹20–28 LPA', exp:'6–10 yrs',
+    posted:'3 days ago',
+    skills:['Financial Modelling','Budgeting','SAP','MIS Reporting','Power BI'],
+    desc:'Lead the FP&A function covering annual planning, rolling forecasts, and business partnering for 4 corporate divisions worth ₹1,200 Cr revenue.',
+    jd:['Own P&L forecasting, budgeting and variance analysis','Build three-statement models and scenario analyses','Partner with business units on capex ROI evaluation','Lead month-end and quarter-end close activities','Present financial performance to CFO and board'],
+    qualification:'CA / MBA Finance + 6+ yrs corporate finance or FP&A experience',
+    ctc:'₹20–28 LPA', bonus:'Up to 18% of fixed CTC', insurance:'Self + Family (₹15L floater)', pto:'25 days/year',
+    score:[5,5,4,5,3]
+  },
+  {
+    id:4, dept:'finance', type:'fulltime', level:'entry', remote:false, featured:false,
+    title:'Investment Analyst',
+    company:'BlueSky Asset Management',
+    initials:'BA', logoClass:'logo-f',
+    location:'Mumbai, MH', salary:'₹8–12 LPA', exp:'1–3 yrs',
+    posted:'5 days ago',
+    skills:['Equity Research','DCF Valuation','Bloomberg Terminal','Python','Excel Modelling'],
+    desc:'Conduct fundamental equity research across mid-cap and large-cap universe for PMS and AIF portfolios with AUM of ₹3,500 Cr.',
+    jd:['Prepare sector-level and company-specific research reports','Build DCF, DDM and comparable company models','Attend investor calls, AGMs and analyst days','Track daily portfolio NAV and attribution','Support portfolio manager with investment memos'],
+    qualification:'MBA Finance / CFA Level I passed + buy-side internship preferred',
+    ctc:'₹8–12 LPA', bonus:'15% of fixed on portfolio performance', insurance:'Self (₹5L cover)', pto:'20 days/year',
+    score:[4,4,5,3,4]
+  },
+  {
+    id:5, dept:'marketing', type:'fulltime', level:'senior', remote:false, featured:false,
+    title:'Head of Marketing – B2B SaaS',
+    company:'TechNova Solutions',
+    initials:'TN', logoClass:'logo-t',
+    location:'Hyderabad, TS', salary:'₹28–38 LPA', exp:'8–12 yrs',
+    posted:'Today',
+    skills:['B2B Marketing','Account-Based Marketing','HubSpot','Product Marketing','Go-to-Market'],
+    desc:'Build and scale the marketing function for a fast-growing SaaS company targeting enterprise clients across APAC with $8M ARR.',
+    jd:['Own demand generation targets and pipeline contribution','Scale ABM programs across 5 verticals and 200 target accounts','Lead and mentor team of 8 marketers','Drive GTM strategy for 3 new product launches','Collaborate with sales on revenue attribution and ICP definition'],
+    qualification:'MBA Marketing + 8+ yrs B2B tech / SaaS marketing; APAC experience preferred',
+    ctc:'₹28–38 LPA', bonus:'Up to 25% of fixed CTC + ESOPs', insurance:'Self + Family + Parents (₹25L)', pto:'30 days/year',
+    score:[5,5,5,4,5]
+  }
+];
+
+const profiles = [
+  { name:'Priya Sharma', role:'Brand Strategy Specialist', dept:'Marketing', deptColor:'tag-dept', av:'av-1', initials:'PS', exp:'4 yrs · FMCG', score:88 },
+  { name:'Rahul Mehta', role:'Financial Analyst – Equity', dept:'Finance', deptColor:'tag-dept finance', av:'av-2', initials:'RM', exp:'2 yrs · Buy-side', score:76 },
+  { name:'Anika Verma', role:'Digital Marketing Lead', dept:'Marketing', deptColor:'tag-dept', av:'av-3', initials:'AV', exp:'3 yrs · SaaS/D2C', score:82 },
+  { name:'Vikram Nair', role:'FP&A Manager', dept:'Finance', deptColor:'tag-dept finance', av:'av-4', initials:'VN', exp:'7 yrs · Corp Finance', score:91 },
+  { name:'Sneha Patel', role:'Product Marketing Manager', dept:'Marketing', deptColor:'tag-dept', av:'av-5', initials:'SP', exp:'5 yrs · B2B Tech', score:85 }
+];
+
+let activeFilter = 'all';
+let selectedJobId = null;
+
+function setFilter(btn, val) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeFilter = val;
+  filterJobs();
+}
+
+function filterJobs() {
+  const q = (document.getElementById('heroSearch').value || '').toLowerCase();
+  const dept = document.getElementById('heroDept').value;
+  const filtered = jobs.filter(j => {
+    const matchDept = dept === 'all' || j.dept === dept;
+    const matchFilter = activeFilter === 'all' || j.dept === activeFilter || j.level === activeFilter || (activeFilter === 'remote' && j.remote) || (activeFilter === 'fulltime' && j.type === 'fulltime');
+    const matchQ = !q || j.title.toLowerCase().includes(q) || j.company.toLowerCase().includes(q) || j.skills.some(s => s.toLowerCase().includes(q));
+    return matchDept && matchFilter && matchQ;
+  });
+  renderJobs(filtered);
+}
+
+function renderJobs(list) {
+  document.getElementById('countBadge').textContent = list.length + ' Job' + (list.length !== 1 ? 's' : '');
+  const container = document.getElementById('jobsList');
+  if (!list.length) {
+    container.innerHTML = '<div style="padding:3rem;text-align:center;color:var(--muted);font-size:14px;background:white;border-radius:var(--radius-lg);border:1px solid var(--border);">No positions found matching your criteria.<br>Try adjusting your filters.</div>';
+    return;
+  }
+  container.innerHTML = list.map(j => `
+    <div class="job-card${j.featured ? ' featured' : ''}" onclick="openModal(${j.id},'job')">
+      ${j.featured ? '<div class="featured-badge">Hot Role</div>' : ''}
+      <div class="card-top">
+        <div class="company-logo ${j.logoClass}">${j.initials}</div>
+        <div class="card-title">
+          <h3>${j.title}</h3>
+          <div class="card-company">${j.company}</div>
+        </div>
+        <button class="btn-save" onclick="event.stopPropagation()" title="Save">&#9825;</button>
+      </div>
+      <div class="tags">
+        <span class="tag tag-loc">&#128205; ${j.location}</span>
+        <span class="tag ${j.dept === 'finance' ? 'tag-dept finance' : 'tag-dept'}">${j.dept.charAt(0).toUpperCase() + j.dept.slice(1)}</span>
+        <span class="tag tag-sal">${j.salary}</span>
+        <span class="tag tag-exp">${j.exp}</span>
+        ${j.remote ? '<span class="tag tag-remote">Remote</span>' : ''}
+      </div>
+      <div class="card-desc">${j.desc}</div>
+      <div class="skills-row">${j.skills.map(s => `<span class="skill-pill">${s}</span>`).join('')}</div>
+      <div class="card-bottom">
+        <span class="posted-time">Posted ${j.posted}</span>
+        <div class="card-meta-right">
+          <button class="btn-apply" onclick="event.stopPropagation();openModal(${j.id},'apply')">Apply Now</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderProfiles() {
+  document.getElementById('profilesGrid').innerHTML = profiles.map(p => `
+    <div class="profile-card">
+      <div class="profile-avatar ${p.av}">${p.initials}</div>
+      <h3>${p.name}</h3>
+      <div class="role">${p.role}</div>
+      <span class="dept-tag ${p.deptColor}" style="font-size:11px;padding:2px 10px;border-radius:8px;">${p.dept}</span>
+      <div class="exp-text">${p.exp}</div>
+      <div class="match-score">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px;"><span>Match Score</span><span style="font-weight:500;color:var(--navy);">${p.score}%</span></div>
+        <div class="score-bar"><div class="score-fill" style="width:${p.score}%;"></div></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openModal(id, type) {
+  const overlay = document.getElementById('modalOverlay');
+  const content = document.getElementById('modalContent');
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  if (type === 'job') {
+    const j = jobs.find(j => j.id === id);
+    content.innerHTML = `
+      <div class="modal-header">
+        <div>
+          <h2>${j.title}</h2>
+          <p>${j.company} &nbsp;·&nbsp; ${j.location} &nbsp;·&nbsp; ${j.salary}</p>
+        </div>
+        <button class="modal-close" onclick="closeModalDirect()">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section">
+          <h3>About the Role</h3>
+          <p>${j.desc}</p>
+        </div>
+        <div class="modal-section">
+          <h3>Key Responsibilities</h3>
+          <ul>${j.jd.map(d => `<li>${d}</li>`).join('')}</ul>
+        </div>
+        <div class="modal-section">
+          <h3>Required Skills</h3>
+          <div class="modal-tags">${j.skills.map(s => `<span class="modal-tag">${s}</span>`).join('')}</div>
+        </div>
+        <div class="modal-section">
+          <h3>Qualification</h3>
+          <p>${j.qualification}</p>
+        </div>
+        <div class="modal-section">
+          <h3>Compensation & Benefits</h3>
+          <div class="comp-grid">
+            <div class="comp-item"><div class="ci-label">CTC Range</div><div class="ci-val">${j.ctc}</div></div>
+            <div class="comp-item"><div class="ci-label">Bonus</div><div class="ci-val">${j.bonus}</div></div>
+            <div class="comp-item"><div class="ci-label">Health Insurance</div><div class="ci-val">${j.insurance}</div></div>
+            <div class="comp-item"><div class="ci-label">Annual Leave</div><div class="ci-val">${j.pto}</div></div>
+          </div>
+        </div>
+        <button class="btn-primary" style="width:100%;margin-top:0.5rem;" onclick="openModal(${j.id},'apply')">Apply for this Role</button>
+      </div>`;
+  } else if (type === 'apply') {
+    const j = jobs.find(j => j.id === id);
+    content.innerHTML = `
+      <div class="modal-header">
+        <div><h2>Apply: ${j.title}</h2><p>${j.company} · ${j.salary}</p></div>
+        <button class="modal-close" onclick="closeModalDirect()">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section">
+          <h3>Your Application</h3>
+          <div class="apply-form">
+            <input type="text" placeholder="Full Name *" required/>
+            <input type="email" placeholder="Email Address *" required/>
+            <input type="tel" placeholder="Phone Number *" required/>
+            <input type="text" placeholder="Current Company / College *" required/>
+            <input type="text" placeholder="Years of Experience" required/>
+            <input type="text" placeholder="LinkedIn Profile URL" />
+            <button onclick="submitApplication()">Submit Application &#10148;</button>
+          </div>
+        </div>
+        <div class="success-msg" id="successMsg">
+          <div class="checkmark">&#10003;</div>
+          <h3>Application Submitted!</h3>
+          <p>Our recruitment team will review your profile and get in touch within 5–7 business days.</p>
+        </div>
+      </div>`;
+  } else if (type === 'policy') {
+    content.innerHTML = `
+      <div class="modal-header">
+        <div><h2>HR Policy & Compensation</h2><p>TalentBridge Recruitment Firm — Policy Document</p></div>
+        <button class="modal-close" onclick="closeModalDirect()">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section">
+          <h3>Compensation Philosophy</h3>
+          <p>Our compensation framework is designed to attract, retain and motivate top talent across Marketing and Finance functions. We benchmark salaries at the 75th percentile of market data sourced from Mercer and Aon.</p>
+        </div>
+        <div class="modal-section">
+          <h3>Salary Components</h3>
+          <div class="comp-grid">
+            <div class="comp-item"><div class="ci-label">Basic Salary</div><div class="ci-val">40% of CTC</div></div>
+            <div class="comp-item"><div class="ci-label">HRA</div><div class="ci-val">20% of Basic</div></div>
+            <div class="comp-item"><div class="ci-label">Special Allowance</div><div class="ci-val">Balancing figure</div></div>
+            <div class="comp-item"><div class="ci-label">Performance Bonus</div><div class="ci-val">10–25% of fixed</div></div>
+            <div class="comp-item"><div class="ci-label">PF (Employer)</div><div class="ci-val">12% of Basic</div></div>
+            <div class="comp-item"><div class="ci-label">Gratuity</div><div class="ci-val">4.81% of Basic</div></div>
+          </div>
+        </div>
+        <div class="modal-section">
+          <h3>Recruitment & Selection Policy</h3>
+          <ul>
+            <li>All roles must have an approved Job Description (JD) before posting</li>
+            <li>Minimum 3 candidates to be shortlisted for every opening</li>
+            <li>Interview panel must include HR + Technical + Business head</li>
+            <li>Offer letters issued within 5 working days of final selection</li>
+            <li>Background verification mandatory for all hires</li>
+            <li>Referral policy: ₹15,000–₹50,000 incentive for successful referrals</li>
+          </ul>
+        </div>
+        <div class="modal-section">
+          <h3>Leave & Benefits Policy</h3>
+          <ul>
+            <li>Annual Leave: 20–30 days based on grade</li>
+            <li>Sick Leave: 12 days per year (carry forward: 6 days max)</li>
+            <li>Maternity Leave: 26 weeks (as per Maternity Benefit Act)</li>
+            <li>Paternity Leave: 10 days</li>
+            <li>Learning & Development: ₹30,000–₹1,00,000 per year budget</li>
+            <li>Flexible working: 2 WFH days per week for eligible roles</li>
+          </ul>
+        </div>
+      </div>`;
+  } else if (type === 'post') {
+    content.innerHTML = `
+      <div class="modal-header">
+        <div><h2>Post a Job Vacancy</h2><p>Reach top MBA talent in Marketing & Finance</p></div>
+        <button class="modal-close" onclick="closeModalDirect()">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section">
+          <h3>Job Details</h3>
+          <div class="apply-form">
+            <input type="text" placeholder="Job Title *"/>
+            <input type="text" placeholder="Company Name *"/>
+            <input type="text" placeholder="Location (City, State) *"/>
+            <input type="text" placeholder="Salary Range (e.g. ₹10–15 LPA) *"/>
+            <input type="text" placeholder="Experience Required *"/>
+            <input type="text" placeholder="Department — Marketing / Finance *"/>
+            <input type="email" placeholder="HR Contact Email *"/>
+            <button onclick="submitJob()">Post Job Listing &#10148;</button>
+          </div>
+        </div>
+        <div class="success-msg" id="successMsg">
+          <div class="checkmark">&#10003;</div>
+          <h3>Job Posted Successfully!</h3>
+          <p>Your listing will be reviewed and published within 24 hours. Candidates will be able to apply directly.</p>
+        </div>
+      </div>`;
+  }
+}
+
+function submitApplication() {
+  document.querySelector('.apply-form').style.display = 'none';
+  document.getElementById('successMsg').style.display = 'block';
+}
+
+function submitJob() {
+  document.querySelector('.apply-form').style.display = 'none';
+  document.getElementById('successMsg').style.display = 'block';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+}
+
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+
+renderJobs(jobs);
+renderProfiles();
+</script>
+</body>
+</html>
